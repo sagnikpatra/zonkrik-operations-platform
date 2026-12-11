@@ -1,0 +1,13 @@
+__pycache__/
+runtime/
+.venv/
+*.pyc
+evidence/
+linkedin_launch/
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key

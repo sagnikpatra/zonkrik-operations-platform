@@ -1,0 +1,8 @@
+# ZONKRIK Operations Platform
+
+AI-assisted personal project, MIT licensed.
+
+- README.md: setup and scope
+- docs/verification-results.md: measured results and limits
+- docs/incidents.md: incident case studies
+- docs/recovery.md: separate-process backup recovery

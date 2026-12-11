@@ -1,0 +1,29 @@
+[Unit]
+Description=Zonkrik Operations local collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zonkrik-monitor
+Group=zonkrik-ops
+WorkingDirectory=/opt/zonkrik-operations
+ExecStart=/usr/bin/python3 -u /opt/zonkrik-operations/collector.py --config /etc/zonkrik-operations/collector.json --output /var/lib/zonkrik-operations-monitor/status.json
+Restart=on-failure
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/zonkrik-operations-monitor
+InaccessiblePaths=-/run/docker.sock -/var/run/docker.sock
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+MemoryMax=192M
+CPUQuota=20%
+TasksMax=32
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

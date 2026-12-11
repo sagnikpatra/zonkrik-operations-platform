@@ -1,0 +1,18 @@
+name: Verify operations demo
+on: [push, pull_request]
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest test_store.py test_collector.py test_runtime.py
+          python app.py > /tmp/ops.log 2>&1 &
+          python verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-evidence
+          path: evidence/latest-verification.json

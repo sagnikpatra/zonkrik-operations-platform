@@ -1,0 +1,11 @@
+{
+  "identity": "C:/private/existing-monitor-key",
+  "known_hosts": "C:/private/known_hosts",
+  "host_key_alias": "existing-trusted-alias",
+  "destination": "existing-user@existing-server",
+  "peer": {
+    "identity": "/private/existing-peer-key-on-server",
+    "host_key_alias": "existing-trusted-peer-alias",
+    "destination": "existing-user@existing-peer"
+  }
+}

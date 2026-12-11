@@ -1,0 +1,40 @@
+[Unit]
+Description=Zonkrik Operations Platform
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+WatchdogSec=45
+WatchdogSignal=SIGKILL
+TimeoutStartSec=30
+TimeoutStopSec=15
+User=zonkrik-ops
+Group=zonkrik-ops
+WorkingDirectory=/opt/zonkrik-operations
+Environment=OPS_DATA=/var/lib/zonkrik-operations
+Environment=OPS_MONITOR=/var/lib/zonkrik-operations-monitor/status.json
+Environment=OPS_BIND=127.0.0.1
+Environment=OPS_PORT=8788
+Environment=OPS_PUBLIC_ORIGIN=https://app.zonkrik.com
+ExecStart=/usr/bin/python3 -u /opt/zonkrik-operations/app.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/zonkrik-operations
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=256M
+CPUQuota=50%
+TasksMax=64
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
