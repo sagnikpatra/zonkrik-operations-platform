@@ -7,6 +7,7 @@
 Six real checks across two home servers, persistent SQLite incidents, and WAL-aware recovery that starts a separate read-only app and verifies its HTTP data. Nine unit tests and 25 HTTP assertions passed in the documented native verification. A controlled stalled-process test recovered through systemd in 45.43 seconds.
 
 ![Actual owner dashboard](docs/images/dashboard.jpg)
+![Actual separate-application recovery receipt](docs/images/recovery.jpg)
 
 
 The deployed console requires an owner session. The public demo is the runnable local copy below, using synthetic lab data until you configure your own collector. Credentials and raw runtime evidence are excluded.
